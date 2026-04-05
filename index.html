@@ -1,0 +1,413 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chocolaterie | Конфеты ручной работы</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #FFF9F5;
+            font-family: 'Inter', sans-serif;
+            color: #3E2C23;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ========== ГРАДИЕНТНЫЙ ЗАГОЛОВОК С ПРОЗРАЧНОСТЬЮ ========== */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .gradient-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(125deg, #C48B5E, #E2B48C, #B8734B, #A25D3A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: #B28B6F;
+            background: rgba(245, 225, 200, 0.5);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(3px);
+            font-weight: 500;
+        }
+
+        /* секционные заголовки */
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #5D3A2A;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #E7C7A8, #C48B5E);
+            border-radius: 4px;
+        }
+
+        /* ========== КАРТОЧКИ КОНФЕТ (аналог карточек навыков) ========== */
+        .pralines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .praline-card {
+            background: #FFFFFFEE;
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 2rem 1.6rem;
+            text-align: center;
+            box-shadow: 0 15px 30px -12px rgba(99, 57, 34, 0.12);
+            transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+            border: 1px solid rgba(196, 139, 94, 0.2);
+            cursor: default;
+        }
+
+        .praline-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 40px -14px rgba(139, 69, 19, 0.25);
+            border-color: #D9B48B;
+            background: #FFFFFF;
+        }
+
+        .card-icon {
+            font-size: 2.8rem;
+            color: #C48B5E;
+            margin-bottom: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .praline-card:hover .card-icon {
+            transform: scale(1.05);
+            color: #A25D3A;
+        }
+
+        .praline-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4B2E1F;
+            margin-bottom: 0.75rem;
+        }
+
+        .ingredient-list {
+            font-size: 0.95rem;
+            color: #5C4334;
+            line-height: 1.5;
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+
+        .ingredient-list i {
+            color: #C48B5E;
+            margin-right: 6px;
+        }
+
+        /* ========== КЕЙСЫ / ПРИМЕРЫ АССОРТИ (выделенные блоки) ========== */
+        .cases-section {
+            margin-bottom: 4rem;
+        }
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+        .case-box {
+            background: #FEF6EF;
+            border-radius: 28px;
+            padding: 1.6rem 1.8rem;
+            border-left: 6px solid #E7C7A8;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+        }
+        .case-box:hover {
+            background: #FFF3E8;
+            border-left-color: #C48B5E;
+            transform: translateX(6px);
+        }
+        .case-icon {
+            font-size: 2rem;
+            color: #C48B5E;
+            margin-bottom: 1rem;
+        }
+        .case-box h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #4B2E1F;
+            margin-bottom: 0.6rem;
+        }
+        .case-box p {
+            color: #6F4E38;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .tag-assorti {
+            display: inline-block;
+            background: #F3E3D5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #A25D3A;
+            margin-top: 1rem;
+        }
+
+        /* ========== СЕТКА ИНСТРУМЕНТОВ = ТЕГИ ИНГРЕДИЕНТОВ ========== */
+        .tools-section {
+            margin-bottom: 3rem;
+        }
+        .tags-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+        .ingredient-tag {
+            background: #F6EDE4;
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5D3A2A;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border: 1px solid #E7D1BE;
+            cursor: default;
+        }
+        .ingredient-tag i {
+            color: #C48B5E;
+            font-size: 0.9rem;
+        }
+        .ingredient-tag:hover {
+            background: #E7D1BE;
+            transform: scale(1.02);
+            border-color: #C48B5E;
+            color: #3E2C23;
+        }
+
+        /* акцентный блок "Собери ассорти" */
+        .cta-block {
+            background: linear-gradient(115deg, #FEF3E9, #FFF8F0);
+            border-radius: 48px;
+            padding: 2rem 2rem;
+            text-align: center;
+            margin: 2rem 0 2rem;
+            border: 1px solid #F0DFCE;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+        }
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4B2E1F;
+            margin-bottom: 0.5rem;
+        }
+        .cta-text {
+            font-size: 1.1rem;
+            color: #856A54;
+            margin-bottom: 1.2rem;
+        }
+        .btn-order {
+            background: #C48B5E;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(164, 93, 58, 0.2);
+        }
+        .btn-order:hover {
+            background: #A25D3A;
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(110, 55, 26, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #F0DFCE;
+            font-size: 0.8rem;
+            color: #B48C70;
+        }
+
+        /* адаптивность */
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .praline-card {
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .cta-title {
+                font-size: 1.5rem;
+            }
+            .case-box {
+                padding: 1.2rem;
+            }
+        }
+
+        /* анимация появления */
+        .praline-card, .case-box, .ingredient-tag {
+            animation: fadeUp 0.5s ease backwards;
+        }
+        .praline-card:nth-child(1) { animation-delay: 0.05s; }
+        .praline-card:nth-child(2) { animation-delay: 0.1s; }
+        .praline-card:nth-child(3) { animation-delay: 0.15s; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- ГРАДИЕНТНЫЙ ЗАГОЛОВОК с прозрачностью -->
+    <div class="hero">
+        <h1 class="gradient-title">Шоколадные конфеты<br>ручной работы</h1>
+        <div class="subhead">
+            <i class="fas fa-seedling"></i> без красителей · только натуральный шоколад
+        </div>
+    </div>
+
+    <!-- КАРТОЧКИ КОНФЕТ (аналог карточек навыков) с анимацией при наведении -->
+    <div class="section-header">
+        <h2 class="section-title">Наши авторские pralinés</h2>
+    </div>
+    <div class="pralines-grid">
+        <!-- 1. Кунжутная -->
+        <div class="praline-card">
+            <div class="card-icon"><i class="fas fa-seedling"></i></div>
+            <h3>Кунжутная</h3>
+            <div class="ingredient-list">
+                <i class="fas fa-check-circle"></i> корпус из темного шоколада<br>
+                <i class="fas fa-check-circle"></i> темная плотная начинка на основе миндальной пасты<br>
+                <i class="fas fa-check-circle"></i> обжаренный кунжут
+            </div>
+        </div>
+        <!-- 2. Хрустящий кешью -->
+        <div class="praline-card">
+            <div class="card-icon"><i class="fas fa-leaf"></i></div>
+            <h3>Хрустящий кешью</h3>
+            <div class="ingredient-list">
+                <i class="fas fa-check-circle"></i> пралине кешью<br>
+                <i class="fas fa-check-circle"></i> хрустящая карамель<br>
+                <i class="fas fa-check-circle"></i> тонкое покрытие из молочного шоколада
+            </div>
+        </div>
+        <!-- 3. Батончик Ночка -->
+        <div class="praline-card">
+            <div class="card-icon"><i class="fas fa-moon"></i></div>
+            <h3>Батончик Ночка</h3>
+            <div class="ingredient-list">
+                <i class="fas fa-check-circle"></i> темная фундучная начинка<br>
+                <i class="fas fa-check-circle"></i> дробленый жареный фундук<br>
+                <i class="fas fa-check-circle"></i> нежный корпус из темного шоколада
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРИМЕРЫ КЕЙСОВ в выделенных блоках (только один вариант ассорти, остальные удалены по запросу) -->
+    <div class="cases-section">
+        <div class="section-header">
+            <h2 class="section-title">Готовые решения для вас</h2>
+        </div>
+        <div class="cases-grid">
+            <div class="case-box">
+                <div class="case-icon"><i class="fas fa-gift"></i></div>
+                <h4>Ассорти «Сладкий вечер»</h4>
+                <p>6 конфет — по 2 каждого вкуса. Идеально для чаепития и романтического настроения. Упаковка крафт-бокс.</p>
+                <span class="tag-assorti">#готовый набор</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЕТКА ИНСТРУМЕНТОВ / ТЕГОВ (ингредиенты и технологии) -->
+    <div class="tools-section">
+        <div class="section-header">
+            <h2 class="section-title">Натуральные ингредиенты</h2>
+        </div>
+        <div class="tags-wrapper">
+            <span class="ingredient-tag"><i class="fas fa-chocolate-bar"></i> Темный шоколад (70%)</span>
+            <span class="ingredient-tag"><i class="fas fa-seedling"></i> Миндальная паста</span>
+            <span class="ingredient-tag"><i class="fas fa-seedling"></i> Кунжут обжаренный</span>
+            <span class="ingredient-tag"><i class="fas fa-carrot"></i> Пралине кешью</span>
+            <span class="ingredient-tag"><i class="fas fa-candy-cane"></i> Хрустящая карамель</span>
+            <span class="ingredient-tag"><i class="fas fa-tree-nuts"></i> Жареный фундук</span>
+            <span class="ingredient-tag"><i class="fas fa-leaf"></i> Без красителей</span>
+            <span class="ingredient-tag"><i class="fas fa-heart"></i> Натуральный какао-масло</span>
+        </div>
+    </div>
+
+    <!-- АКЦЕНТНЫЙ БЛОК с призывом собрать ассорти -->
+    <div class="cta-block">
+        <div class="cta-title">
+            <i class="fas fa-candy-cane"></i> Собери ассорти любимых вкусов
+        </div>
+        <div class="cta-text">
+            Выберите любые конфеты: Кунжутная, Хрустящий кешью или Батончик Ночка.<br>
+            Мы упакуем вручную в элегантную коробку и доставим свежими.
+        </div>
+        <button class="btn-order" onclick="alert('Спасибо! Свяжемся для составления вашего уникального ассорти. ✨')">
+            <i class="fas fa-shopping-bag"></i> Собрать набор
+        </button>
+    </div>
+
+    <footer>
+        <i class="fas fa-crown"></i> Конфеты ручной работы без добавок · только шоколад высшего качества<br>
+        © Chocolaterie Artisanale
+    </footer>
+</div>
+</body>
+</html>
+```
